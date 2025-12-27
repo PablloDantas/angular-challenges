@@ -1,21 +1,22 @@
 import { Injectable, signal } from '@angular/core';
+import { EntityStore } from '../interfaces/entity-store.interface';
 import { Teacher } from '../model/teacher.model';
 
 @Injectable({
   providedIn: 'root',
 })
-export class TeacherStore {
-  public teachers = signal<Teacher[]>([]);
+export class TeacherStore implements EntityStore<Teacher> {
+  public items = signal<Teacher[]>([]);
 
   addAll(teachers: Teacher[]) {
-    this.teachers.set(teachers);
+    this.items.set(teachers);
   }
 
   addOne(teacher: Teacher) {
-    this.teachers.set([...this.teachers(), teacher]);
+    this.items.set([...this.items(), teacher]);
   }
 
   deleteOne(id: number) {
-    this.teachers.set(this.teachers().filter((t) => t.id !== id));
+    this.items.set(this.items().filter((t) => t.id !== id));
   }
 }
